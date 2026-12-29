@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Ruang Kita x Pet Berdua</title>
+    <meta name="description" content="Nikmati keseharian Diky dan Ndut (Vika) di rumah kecil mereka.">
+    <meta name="theme-color" content="#f7efe2">
+    <link rel="icon" href="./assets/icons/icon.svg">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./assets/icons/icon-192.png">
+
+    <link rel="stylesheet" href="./css/tokens.css">
+    <link rel="stylesheet" href="./css/base.css">
+    <link rel="stylesheet" href="./css/room.css">
+    <link rel="stylesheet" href="./css/modals.css">
+    <link rel="stylesheet" href="./css/collection.css">
+    <link rel="stylesheet" href="./css/minigames.css">
+    <link rel="stylesheet" href="./css/journal.css">
+    <link rel="stylesheet" href="./css/terrace.css">
+    <link rel="stylesheet" href="./css/couple.css">
+    <link rel="stylesheet" href="./css/interior.css">
+    <link rel="stylesheet" href="./css/figures.css">
+    <link rel="stylesheet" href="./css/life.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" media="print" onload="this.media='all'">
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <main id="app" aria-label="Ruang Kita x Pet Berdua" hidden>
+      <header class="game-head">
+        <div id="house"></div>
+        <div class="room-title">
+          <h1 id="room-title"></h1>
+          <p id="couple"></p>
+        </div>
+        <div class="purse" title="Koin Emas"><span class="sr-only">Koin Emas</span><b id="coins"></b></div>
+        <div class="purse" title="Bintang Kenangan"><span class="sr-only">Bintang Kenangan</span><b id="stars"></b></div>
+        <button type="button" id="mute" class="round"></button>
+      </header>
+      <section id="scene" aria-label="Kamar 1">
+        <div id="drawing"></div>
+        <div id="celebrate" aria-hidden="true"></div>
+        <button id="weather" data-panel="window" type="button"></button>
+        <div class="room-shortcuts">
+          <button type="button" data-panel="shop" aria-haspopup="dialog">Toko</button>
+          <button type="button" data-panel="journal" aria-haspopup="dialog">Harian</button>
+        </div>
+        <button id="hint" class="round" type="button" aria-label="Tunjukkan benda interaktif" aria-pressed="false"></button>
+        <div id="hotspots"></div>
+        <button id="pet" type="button" aria-describedby="gesture-guide"></button>
+        <p id="gesture-guide" class="sr-only">Ketuk untuk mencolek, usap untuk mengelus, tahan dan geser untuk mengangkat. Gunakan panah bawah untuk mengelus atau panah atas untuk mengangkat.</p>
+        <p id="speech" role="status" hidden></p>
+        <p id="toast" role="status" hidden></p>
+      </section>
+      <section id="hud" aria-label="Pilih siapa yang merawat">
+        <div id="stats"></div>
+        <div class="duo-info">
+          <span id="direction" aria-live="polite"></span>
+          <span id="stage"></span><strong id="level"></strong><span id="xp"></span>
+        </div>
+        <div id="care" role="group" aria-label="Perhatian langsung">
+          <button type="button" data-direct="hug">Peluk</button>
+          <button type="button" data-direct="snuggle">Manja</button>
+          <button type="button" data-direct="pat">Puk-puk</button>
+          <button type="button" id="together" data-panel="heart" aria-haspopup="dialog">Berdua</button>
+        </div>
+      </section>
+      <nav id="dock" aria-label="Aksi cepat"></nav>
+      <p id="storage" role="alert" hidden></p>
+    </main>
+    <div id="loading" role="status">
+      <h1>Ruang Kita</h1>
+      <p>Membuka kamar...</p>
+      <noscript>Aktifkan JavaScript untuk membuka kamar.</noscript>
+    </div>
+    <dialog id="panel"></dialog>
+    <dialog id="directory" aria-labelledby="directory-title">
+      <div class="directory-head">
+        <h2 id="directory-title">Isi kamar</h2>
+        <button class="round" aria-label="Tutup daftar" autofocus></button>
+      </div>
+      <div id="all-actions"></div>
+      <p id="pet-help"></p>
+    </dialog>
+    <script>
+      setTimeout(() => {
+        const loading = document.getElementById("loading");
+        if (loading) loading.querySelector("p").textContent = location.protocol === "file:"
+          ? "Buka lewat server lokal atau GitHub Pages agar modul game bisa dimuat."
+          : "Kamar belum bisa dibuka. Periksa koneksi dan muat ulang halaman.";
+      }, 6500);
+    </script>
+  </body>
+</html>

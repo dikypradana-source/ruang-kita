@@ -1,0 +1,192 @@
+/* Papan permainan di dalam panel Mesin Arcade. */
+.rk-mini {
+  display: grid;
+  width: 100%;
+  gap: 13px;
+  text-align: center;
+  justify-items: stretch;
+}
+.rk-mini :is(h3, p) { margin: 0; }
+.rk-mini h3 { font: 600 1.35rem/1.2 var(--display); text-wrap: balance; }
+.rk-mini .rk-payoff { color: var(--sheet-ink); font: 600 1.5rem/1.15 var(--display); }
+.rk-mini .rk-guide { font-size: .83rem; }
+.rk-mini .rk-note { font-size: .87rem; font-weight: 700; min-height: 1.5em; }
+.rk-score {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  text-align: center;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--dim);
+}
+.rk-score > span + span { border-left: 1.5px dashed var(--edge); }
+.rk-score b {
+  font: 600 1.35rem/1.3 var(--display);
+  display: block;
+  color: var(--sheet-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Sebuah foto kenangan bergaris jahit di belakang tiap kartu. */
+.memory-cards {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: clamp(6px, 2.4vw, 10px);
+  padding-bottom: 4px;
+}
+.memory-card {
+  position: relative;
+  width: 100%;
+  min-height: 44px;
+  aspect-ratio: .95;
+  border: 2px solid #784731;
+  border-radius: 14px;
+  background: #cb7055;
+  box-shadow: 0 3px 0 #854a34;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.memory-card svg { display: block; width: 96%; height: 96%; }
+.memory-card.open { background: #fff0cd; cursor: default; }
+.memory-card.matched {
+  border-color: #4c674c;
+  background: #d3e3bb;
+  box-shadow: 0 2px 0 #638467;
+}
+.memory-card.matched::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 7px;
+  top: 9%;
+  right: 7%;
+  rotate: -45deg;
+  border-left: 3px solid #284d39;
+  border-bottom: 3px solid #284d39;
+}
+.memory-card.matched svg { width: 82%; height: 82%; }
+.memory-keepsake {
+  margin: 1rem auto;
+  display: flex;
+  justify-content: center;
+}
+.memory-keepsake span {
+  display: block;
+  border: 1.5px solid #9e7550;
+  background: #fff1d7;
+  padding: 4px 5px 10px;
+  border-radius: 6px;
+}
+.memory-keepsake span:first-child { rotate: -12deg; }
+.memory-keepsake span:nth-child(2) { z-index: 1; margin: -8px -12px 8px; }
+.memory-keepsake span:last-child { rotate: 12deg; }
+@media (hover:hover) {
+  .memory-card:not(.open):hover { transform: translateY(-2px); background: #d77a5c; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .memory-card.open svg { animation: memory-turn .17s ease-out; }
+  @keyframes memory-turn { from { transform: scaleX(.3); } }
+}
+
+/* Etalase warung dan lima jalur sentuh, dari kiri ke kanan. */
+.catch-stall, .catch-field {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  background: #f9e9c9;
+  border: 2px solid #955d3a;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 3px 0 #b97e52;
+}
+.catch-awning {
+  width: 100%;
+  position: absolute;
+  inset: -1px 0 auto 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.catch-stall::after, .catch-field::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 9%;
+  background: #e9b279;
+  border-top: 2px solid #995e39;
+  border-bottom: 3px solid #b07842;
+  z-index: -1;
+}
+.catch-snacks { display: flex; justify-content: space-evenly; padding-top: 12%; }
+.catch-snacks svg { width: 20%; height: auto; }
+.catch-snacks svg:nth-child(2n) { transform: translateY(9%) rotate(12deg); }
+.catch-snacks svg:nth-child(odd) { transform: rotate(-8deg); }
+.catch-preview { width: 23%; margin: 1% auto 2%; line-height: 0; }
+.catch-warning { display: flex; align-items: center; gap: 4px; padding: 7px 10px; border-radius: 14px; background: var(--soft); }
+.catch-warning svg { flex: none; }
+.catch-warning span { text-align: left; padding-left: 5px; font-size: .8rem; font-weight: 700; }
+.rk-score [data-lives] { display: flex; justify-content: center; align-items: center; gap: 1px; min-height: 1.3em; fill: #ec846c; }
+.rk-score .lost { fill: #b4a28c; opacity: .45; }
+.catch-field {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  height: clamp(204px, 46dvh, 370px);
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.catch-field > .catch-lane {
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: none;
+  padding: 0;
+  border-radius: 0;
+  cursor: crosshair;
+}
+.catch-lane + .catch-lane { border-left: 1.5px dashed #b38c5338; }
+.catch-field > .catch-lane:nth-of-type(even) { background: #b37b3a0c; }
+.catch-field > .catch-lane[aria-pressed="true"] { background: #6b90591a; }
+#panel .catch-lane:enabled:active { transform: none; }
+#panel .catch-lane:focus-visible { outline: 2px solid #66442a; outline-offset: -3px; }
+#panel .catch-lane:disabled { background: none; border-color: transparent; }
+.catch-track {
+  position: absolute;
+  inset: 0 0 13%;
+  pointer-events: none;
+}
+.catch-basket, .catch-drop {
+  position: absolute;
+  pointer-events: none;
+  translate: -50% 0;
+  width: 20%;
+  line-height: 0;
+}
+.catch-basket { bottom: 3%; z-index: 1; max-width: 15dvh; }
+.catch-drop { width: 16.5%; translate: -50% -50%; max-width: 11dvh; }
+.catch-drop.hazard {
+  background: #ffc4ac;
+  outline: 2px dashed #9c3b28;
+  border-radius: 50%;
+}
+.catch-drop svg { width: 100%; height: auto; }
+.catch-pause {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  inset: 0;
+  background: #f9e9c9ea;
+  color: #4a3228;
+  font: 600 1.3rem/1.4 var(--display);
+  z-index: 3;
+}
+@media (max-height:600px) {
+  .rk-mini { gap: 9px; }
+  .catch-field { height: clamp(185px,44dvh,240px); }
+  .catch-stall { max-width: 245px; margin-inline: auto; }
+  .memory-cards { gap: 6px; }
+  .memory-card { aspect-ratio: 1.1; }
+}
+@media (max-width:340px) {
+  .memory-card { border-radius: 10px; }
+  .catch-warning svg { width: 34px; }
+}

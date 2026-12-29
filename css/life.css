@@ -1,0 +1,180 @@
+/* Dua tubuh di satu bidang lantai. Titik transformasi berada di telapak kaki. */
+.resident {
+  position:absolute;
+  top:0;
+  left:0;
+  width:18%;
+  height:36%;
+  transform-origin:50% 97%;
+  touch-action:none;
+  -webkit-touch-callout:none;
+  transition:none;
+  border-radius:45%;
+  z-index:1;
+}
+.resident .facing {
+  display:block;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  transform-origin:50% 97%;
+}
+.resident.face-left .facing { scale:-1 1 }
+.resident.giving { z-index:2 }
+.resident[aria-pressed="true"]:not([data-pose])::after {
+  content:"";
+  position:absolute;
+  bottom:-.6%;
+  left:9%;
+  right:9%;
+  height:7%;
+  z-index:-1;
+  border-radius:50%;
+  border:1.5px solid #fff4dc;
+  background:#d96b5273;
+  box-shadow:0 1px 3px #632a18ad;
+}
+[data-phase="night"] .facing {filter:brightness(.86) sepia(.16)}
+[data-phase="sunset"] .facing {filter:sepia(.21)}
+[data-phase="rain"] .facing {filter:saturate(.8)}
+#scene #speech {bottom:66%;left:48%;z-index:6;max-width:69%;padding:1.3cqw 3cqw}
+#scene.outside #speech {bottom:61%;left:37%}
+#scene.resting:not(.outside) #pet {left:17%;top:34%;width:26%;height:21%;z-index:1}
+#scene.outside #pet {display:none}
+#scene #travel {z-index:4}
+#scene .wash {top:23%;padding-inline:2.6cqw}
+#scene #wash-car {left:4%}
+#scene #wash-bike {right:4%}
+#scene.resting:not(.outside) #speech {left:53%;bottom:72%;max-width:64%}
+#scene.resting:not(.sleeping) #pet .m-body {transform:matrix(.99,-.29,.29,.81,0,0);transform-origin:center}
+#scene.show-spots .spot,.spot:focus-visible {z-index:3}
+#scene .prop {z-index:2}
+#scene .resident[data-action="held"] {z-index:7;cursor:grabbing}
+.resident[data-action="held"] .facing {translate:var(--grab-x,0px) var(--grab-y,-15px);transform:scale(.97,1.04)}
+body:has(dialog[open]) .figure-art g {animation-play-state:paused}
+
+/* Kedua lengan merangkul pada ketinggian berbeda. Pergerakan dimulai dari bahu. */
+.resident[data-pose] .figure-torso {transform:rotate(6deg)}
+.resident[data-pose] .figure-head {transform:rotate(3deg)}
+.resident[data-pose] .figure-arm-near {transform:rotate(-48deg)}
+.resident[data-pose] .figure-arm-near .figure-forearm {transform:rotate(-53deg)}
+.resident[data-pose] .figure-arm-far {transform:rotate(-60deg);opacity:0}
+.resident[data-pose="hug"].giving .figure-arm-near {transform:rotate(-67deg)}
+.resident[data-pose="hug"].giving .figure-arm-near .figure-forearm {transform:rotate(-39deg)}
+.resident[data-pose="snuggle"] .figure-arm-near {transform:rotate(-26deg)}
+.resident[data-pose="snuggle"] .figure-arm-near .figure-forearm {transform:rotate(-51deg)}
+.resident[data-pose="snuggle"].giving .figure-torso {transform:translateY(3px) rotate(7deg)}
+.resident[data-pose="snuggle"].giving .figure-head {transform:rotate(13deg)}
+.resident[data-pose="snuggle"]:not(.giving) .figure-arm-near {transform:rotate(-43deg)}
+.resident[data-pose="pat"].giving .figure-torso {transform:rotate(3deg)}
+.resident[data-pose="pat"].giving .figure-arm-near {transform:rotate(-129deg)}
+.resident[data-pose="pat"].giving .figure-arm-near .figure-forearm {transform:rotate(-4deg)}
+#actor-ndut[data-pose="pat"].giving .figure-arm-near {transform:rotate(-142deg)}
+#actor-ndut[data-pose="pat"].giving .figure-arm-near .figure-forearm {transform:rotate(-2deg)}
+.resident[data-pose="pat"]:not(.giving) .figure-torso {transform:rotate(10deg)}
+#actor-diky[data-pose="pat"]:not(.giving) .figure-torso {transform:translateY(12px) rotate(9deg)}
+.resident[data-pose="pat"]:not(.giving) .figure-arm-near {transform:rotate(-6deg)}
+.resident[data-pose="pat"] .figure-arm-far {transform:rotate(3deg);opacity:1}
+
+@media(prefers-reduced-motion:no-preference) {
+  .resident:not(.walking) :is(.figure-arm-near,.figure-arm-far,.figure-forearm,.figure-torso,.figure-head) {
+    transition:transform .48s cubic-bezier(.34,.02,.27,1),opacity .32s ease;
+  }
+  .resident[data-pose] .figure-torso {transition-duration:.78s}
+  .resident[data-pose] .figure-head {transition-delay:.18s}
+  .resident[data-pose]:not(.giving) .figure-torso {transition-delay:.09s}
+  .resident[data-pose="snuggle"].giving .figure-head {transition-duration:.78s}
+  .resident[data-pose] .figure-forearm {transition-delay:.08s}
+  .resident[data-pose="pat"].giving .figure-arm-near .wrist {transform:rotate(29deg);transition:transform .45s ease}
+  .resident[data-pose="pat"].giving .figure-arm-near .elbow-motion {animation:stroke-hair .9s .56s 3 ease-in-out}
+  .resident[data-pose="pat"]:not(.giving) .head-motion {animation:receive-pat .9s .67s 3 ease-in-out}
+  .resident[data-pose="snuggle"].giving .head-motion {animation:lean-in 2.65s .65s both ease-in-out}
+  .resident[data-pose="hug"] .figure-breath {animation:embrace 3.1s .53s both ease-in-out}
+  .resident[data-action="land"] .facing {animation:land .58s var(--spring)}
+  .resident[data-action="poke"] .facing {animation:squeeze .55s var(--spring)}
+  .resident[data-action="pat"] .head-motion {animation:lean-in .75s ease}
+  .resident[data-action="chew"] .head-motion {animation:nibble .26s ease 4}
+}
+@keyframes stroke-hair {0%,100%{transform:none} 48%,62%{transform:rotate(7deg)}}
+@keyframes receive-pat {50%{transform:translateY(1.5px) rotate(3deg)}}
+@keyframes lean-in {28%,72%{transform:translate(1px,2px) rotate(5deg)}52%{transform:translate(.5px,1px) rotate(-1deg)}}
+@keyframes embrace {25%,70%{transform:translateX(1px) rotate(1.4deg)}50%{transform:translateX(.6px) rotate(.9deg)}}
+@keyframes nibble {50%{transform:translateY(1px) rotate(3deg)}}
+
+/* Kondisi keduanya selalu terbaca, termasuk ketika satu orang beristirahat. */
+#hud {padding:2.6cqw 3.1cqw 2.8cqw}
+#stats {grid-template-columns:repeat(2,minmax(0,1fr));margin:0;gap:2cqw}
+[data-choose] {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:1.65cqw 2.7cqw;
+  text-align:left;
+  border-radius:4cqw;
+  border:1.5px solid color-mix(in srgb,var(--trim),transparent 35%);
+  padding:1.7cqw 2.45cqw 2.25cqw;
+}
+[data-choose][aria-pressed="true"] {
+  background:color-mix(in srgb,var(--coral) 10%,var(--board));
+  border-color:var(--coral);
+  box-shadow:inset 0 0 0 1px var(--coral);
+}
+.nameplate,.metric {display:flex;align-items:center;justify-content:space-between}
+.nameplate {grid-column:1/-1;font:700 max(1.02rem,4.25cqw)/1.15 var(--display)}
+.nameplate small {font:700 max(.68rem,2.7cqw) var(--body);color:var(--sub)}
+[aria-pressed="true"] .nameplate small {color:var(--label)}
+[aria-pressed="true"] .nameplate small::before {
+  content:"";display:inline-block;width:.6em;height:.6em;margin-right:.45em;border-radius:50%;background:var(--coral)
+}
+.metric {flex-wrap:wrap;row-gap:1cqw;color:var(--label);font:600 max(.675rem,2.82cqw)/1.15 var(--body)}
+.metric strong {font:700 max(.7rem,3cqw)/1.15 var(--display)}
+.metric .meter {width:100%;height:1.65cqw;min-height:5px;border:0}
+.duo-info {margin:1.6cqw .6cqw;display:flex;align-items:center;gap:1.8cqw;color:var(--sub);font:700 max(.71rem,2.93cqw) var(--body)}
+#direction {margin-right:auto;color:var(--label)}
+.duo-info #stage {margin:0;font-size:.95em}
+#care {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4cqw}
+#care button {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:max(44px,11.3cqw);
+  gap:1.3cqw;
+  padding:0;
+  background:var(--accent-bg);
+  color:var(--label);
+  font:650 max(.78rem,3.3cqw) var(--display);
+  border-radius:3.2cqw;
+}
+#care [data-direct="hug"] {background:var(--coral);color:var(--coral-ink)}
+#care .i-heart {fill:#ffe9d4}
+#care #together {background:transparent;box-shadow:inset 0 0 0 1px var(--trim);gap:0}
+#care .icon {width:4.5cqw}
+#care #together .icon {width:3.8cqw}
+#care button:enabled:hover,[data-choose]:hover {box-shadow:inset 0 0 0 2px var(--coral)}
+@container (width<370px) {
+  .duo-info #stage {display:none}
+  #care .icon {width:4cqw}
+  [data-choose] {column-gap:2cqw;padding-inline:1.7cqw}
+  .metric {letter-spacing:-.03em}
+}
+@media(min-width:571px) {
+  #app {width:min(100%,540px,max(350px,calc(51.2dvh - 19px)))}
+}
+@media(max-width:570px) and (min-aspect-ratio:5/9) {
+
+  #dock svg {width:8.6cqw;height:8.6cqw}
+  #dock {padding-block:1.2cqw max(1.2cqw,env(safe-area-inset-bottom))}
+  #hud {padding-block:2cqw}
+  .duo-info {margin-block:1.2cqw}
+}
+
+/* Sesuaikan tinggi adegan dengan sisa layar setelah ukuran teks dan bilah aksi terukur. */
+@media(max-width:570px) {
+  #app {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:auto minmax(auto,1fr) auto auto auto;
+    min-height:min(100dvh,225vw);
+  }
+  #scene {height:100%;aspect-ratio:auto;min-height:89cqw}
+}
+#hud button {transition-property:transform,filter}

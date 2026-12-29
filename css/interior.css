@@ -1,0 +1,34 @@
+/* Sudut pandang tetap sama saat cahaya berganti antara siang dan malam. */
+.hd-night, #art .plaster-color, #art .boards-color { display: none; }
+[data-phase="night"] .hd-day { display: none; }
+[data-phase="night"] .hd-night { display: initial; }
+[data-phase="sunset"] .hd-day { filter: sepia(.26) saturate(1.31) hue-rotate(-11deg) brightness(.91); }
+[data-phase="rain"] .hd-day { filter: saturate(.59) brightness(.83); }
+
+#room-back { isolation: isolate; }
+#art.painted .plaster-color, #art.refloored .boards-color {
+  display: initial;
+  mix-blend-mode: color;
+  opacity: .86;
+}
+#art.refloored .boards-color { opacity: .68; }
+[data-phase="night"] #art .plaster-color { opacity: .6; }
+#art [data-position="rug"] { mix-blend-mode: multiply; opacity: .88; }
+#art [data-furniture] { filter: saturate(.79); }
+[data-phase="night"] #art [data-furniture] { filter: brightness(.73) saturate(.78); }
+[data-phase="night"] #art #calendar-day { fill: #291711; }
+
+/* Setiap potongan memakai koordinat tetap di dalam viewBox, termasuk titik putarnya. */
+#art :is(#si-bantal, #hakim-alarm, .curtain) { transform-box: view-box; }
+#art #si-bantal { transform-origin: 63px 243px; }
+#art #hakim-alarm { transform-origin: 417px 298px; }
+#art #f-window .curtain { transform-origin: 45px 143px; }
+#art #f-window .curtain:last-child {
+  transform-origin: 186px 105px;
+  animation-duration: 8.6s;
+  animation-delay: -2s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #lamp-halo { animation: warm-room 6.6s ease-in-out infinite alternate; }
+  @keyframes warm-room { from { opacity: .19; } to { opacity: .39; } }
+}

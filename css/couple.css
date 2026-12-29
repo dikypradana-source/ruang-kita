@@ -1,0 +1,102 @@
+:root {
+  --spring: cubic-bezier(.34,1.56,.64,1);
+  --glide: cubic-bezier(.22,1,.36,1);
+}
+#hud .identity { gap: 2.25cqw; }
+.home-name {flex:1;min-width:0}
+#pet-name {font-size:max(1rem,4.95cqw)}
+#stage {display:block;margin-top:.45cqw}
+.growth{display:grid;justify-items:center;gap:.6cqw}
+#xp {margin:0;font-size:max(.68rem,2.8cqw)}
+#together {display:flex;align-items:center;justify-content:center;gap:1.3cqw;font:700 max(.82rem,3.5cqw) var(--display);padding:6px 3cqw;color:#26180f}
+#paw .icon {width:4.8cqw;height:4.8cqw;fill:#ffdfbe;color:#5c3023;stroke-width:2}
+#scene .prop {width:44px;height:44px;translate:-50% -50%}
+#scene .prop[data-prop="hakim-alarm"]{left:min(var(--x),calc(100% - 24px))}
+#si-bantal,#hakim-alarm {transform-box:fill-box;transform-origin:center bottom}
+#yard {pointer-events:none}
+#pet::before {inset:80% 9% 2% 9%;background:radial-gradient(ellipse,#48291880,transparent 70%);filter:none}
+#pet .pair-art {pointer-events:none;width:100%;height:100%;display:block;overflow:visible}
+#pet[data-action="held"] {cursor:grabbing}
+#pet[data-action="held"] .pair-art {translate:var(--grab-x,0px) var(--grab-y,-15px)}
+.pair-art :is(.m-dream,.m-bite,.m-annoyed,.resting .m-eyes) {display:none}
+.pair-art .resting .m-dream,#pet[data-action="chew"] .m-bite,#pet[data-action="grumble"] .m-annoyed {display:inline}
+#pet[data-action="chew"] .m-smile,#pet[data-action="grumble"] :is(.m-smile,.m-dream,.m-zzz){display:none}
+#pet[data-action="pat"] .m-eyes {display:none}
+#pet[data-action="pat"] .m-dream {display:inline}
+.pair-art :is(.m-eyes,.m-body,.face,.hand-pat,.hand-hug,.person,.m-bite),.sway-leaf{
+  transform-box:fill-box;transform-origin:50% 100%;
+}
+.pair-art :is(.m-eyes,.m-bite){transform-origin:center}
+#scene.outside #speech {pointer-events:none}
+.moment{
+  position:relative;overflow:hidden;border:1.5px solid var(--edge);isolation:isolate;
+  border-radius:19px;aspect-ratio:348/212;margin-bottom:2px;
+}
+.alcove,.nightfall{position:absolute;inset:0;width:100%;height:100%}
+.pair-view{position:absolute;bottom:0;left:17%;width:66%;height:97%}
+.pair-view > svg{width:100%;height:100%;overflow:visible}
+.pair-caption{min-height:3em;text-align:center;font-size:.89rem;font-weight:650;color:var(--sheet-ink)}
+.pair-actions {margin-top:12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.panel-body .pair-actions .option{flex-direction:column;line-height:1.2;font-size:clamp(.76rem,3.3vw,.87rem)}
+.pair-actions svg{color:var(--accent)}
+.nightfall{color:var(--linen);background:radial-gradient(ellipse at 48% 5%,#4f4955,var(--indigo) 83%);display:grid;justify-items:center;align-content:center;gap:12px}
+.nightfall svg{color:#f6cb85}
+.nightfall::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 16% 34%,#ffcf8e 1.5px,transparent 2px),radial-gradient(circle at 84% 40%,#ffe7bf 1px,transparent 1.8px);background-size:26% 40%;opacity:.6}
+#panel .pet-preview {width:min(160px,60%)}
+#panel .pet-preview::before{content:none}
+#panel .fitting-room .pet-preview{width:min(208px,80%)}
+@media (prefers-reduced-motion:no-preference) {
+  #app{animation:arrive .52s var(--glide)}
+  .nightfall{animation:dim 1.1s ease-out}
+  #pet .pair-art {transition:translate .24s var(--glide)}
+  #pet[data-action="held"] .pair-art {transition:none}
+  #pet[data-action="held"] .m-body{transform:scale(.95,1.06)}
+  #pet[data-action="poke"] .m-body{animation:squeeze .55s var(--spring)}
+  #pet[data-action="land"] .m-body{animation:land .58s var(--spring)}
+  #pet[data-action="grumble"] .m-body{animation:wiggle .35s ease 2}
+  #pet[data-action="pat"] .m-body{animation:nuzzle .55s var(--spring)}
+  #pet[data-action="chew"] .m-bite{animation:chew-mouth .22s ease 5}
+  #pet[data-action="chew"] .m-body{animation:chew .22s ease 5}
+  .pair-art .husband {animation:breathe 4.2s ease-in-out infinite}
+  .pair-art .wife {animation:breathe 3.45s -.8s ease-in-out infinite}
+  .pair-art .m-zzz{animation:dreaming 3.7s ease-in-out infinite}
+  .pair-art .hand-pat{animation:patting .5s var(--spring) 3}
+  .reaching {transform-box:fill-box;transform-origin:10% center;animation:reach .43s var(--glide)}
+  .pose-hug .m-body,.pose-snuggle .m-body{animation:nuzzle .68s var(--spring)}
+  .pose-hug .hand-hug{animation:patting .65s var(--glide) 2}
+  .sway-leaf {animation:rustle 5.6s ease-in-out infinite alternate}
+  #yard .view-near .sway-leaf{animation-duration:7.5s;animation-delay:-2.1s}
+  .twinkle {animation:twinkling 3.3s infinite alternate ease-in-out}
+  .twinkle:nth-child(odd){animation-delay:-2.6s;animation-duration:4.8s}
+  #scene .steam:nth-of-type(even){animation-delay:-1.35s}
+}
+#scene.sleeping:not(.outside) #pet .m-body {transform:matrix(.99,-.29,.29,.81,0,0);transform-origin:center}
+#panel[open][data-sheet="heart"] .pair-actions .option {padding:8px 2px}
+body:has(#panel[open][data-sheet="heart"]) #speech{visibility:hidden}
+@media(max-width:350px) and (min-aspect-ratio:5/9) {
+  #scene{height:clamp(98cqw,calc(100dvh - 78cqw),108.64cqw)}
+}
+@keyframes reach{from{transform:rotate(18deg) scaleX(.69)}}
+@keyframes arrive{from{transform:translateY(11px);opacity:.45}}
+@keyframes dim{from{opacity:0}}
+@keyframes dreaming{50%{transform:translate(3px,-7px);opacity:.5}}
+@keyframes breathe{50%{transform:scale(1.006,.985)}}
+@keyframes nuzzle{50%{transform:rotate(3deg) scale(1.02,.965)}}
+@keyframes patting{50%{transform:translateY(-5px) rotate(-9deg)}}
+@keyframes squeeze{25%{transform:scale(1.08,.89)}60%{transform:translateY(-3px) scale(.97,1.03)}}
+@keyframes land{0%{transform:scale(.94,1.06)}36%{transform:scale(1.07,.91)}72%{transform:scale(.97,1.035)}}
+@keyframes wiggle{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes chew-mouth{50%{transform:scaleY(.2)}}
+@keyframes chew{50%{transform:scale(1.015,.98)}}
+@keyframes rustle{from{transform:rotate(-1.3deg)}to{transform:rotate(2deg)}}
+@keyframes twinkling{45%{opacity:.35}}
+
+.alcove .tiles {display:none}
+.bathroom .tiles {display:inline}
+#panel [data-enter]:not([hidden]){margin-bottom:10px}
+#panel[data-phase="night"] .moment::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 90% 38%,#ffe9a737,transparent 52%,#12234338);
+}
+.nightfall{z-index:2}
+

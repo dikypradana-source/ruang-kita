@@ -1,0 +1,22 @@
+#scene{touch-action:pan-y}
+#yard,#yard svg{position:absolute;inset:0;width:100%;height:100%}
+#travel,.wash,#links{position:absolute;color:#593420;font:700 max(.75rem,3cqw) var(--display);isolation:isolate}
+#travel{display:flex;align-items:center;bottom:0;left:50%;translate:-50%;z-index:2;white-space:nowrap}
+#travel button{display:grid;place-items:center;border-radius:25px}
+#travel:before,.wash:before{content:"";position:absolute;inset:7px 0;z-index:-1;background:#fff3d9;border:1.5px solid #875237;border-radius:25px;box-shadow:0 2px #77402055}
+#travel button:hover,.wash:hover:before{background:#ffd7ab}
+#toast{z-index:5}
+#scene.outside #pet{top:63%;left:16.5%;width:31%;height:27%}
+#scene.outside #speech{left:34%;bottom:46%}
+#scene.outside #celebrate{display:none}
+.wash{top:60%;translate:0 -50%;z-index:4;padding:0 3cqw}
+#wash-car{left:5.5%}#wash-bike{right:10%}
+
+#links{background:#fff3d9;border:2px solid #875237;border-radius:16px;z-index:6;left:12%;right:12%;top:30%;padding:12px;text-align:center;max-height:55%;overflow:auto;overflow-wrap:anywhere}
+#links a,#links button{display:grid;place-items:center;min-height:44px;color:inherit;width:100%}
+.unread .spot[data-panel="mail"] span{opacity:1;background:#ffac87;animation:notify 1.5s infinite alternate}
+.unread #dock [data-panel="mail"] span:after{content:" •"}
+@keyframes notify{to{transform:translateY(-6px);background:#fff1b4}}
+#reply,.connection{padding:12px;background:var(--accent-bg);border-radius:15px;overflow-wrap:anywhere;white-space:pre-wrap}
+.connection input{background:var(--board);width:100%;min-height:44px;border:1px solid var(--trim);border-radius:10px;padding:6px}
+@media(prefers-reduced-motion:reduce){.unread .spot[data-panel="mail"] span{animation:none}}
